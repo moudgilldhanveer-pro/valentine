@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For You ❤️</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #4a2c2a;
+    }
+
+    .container {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 50px 40px;
+      border-radius: 25px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      max-width: 420px;
+      width: 90%;
+      transition: all 0.8s ease;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    button {
+      padding: 12px 28px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+    }
+
+    .yes {
+      background: #ff5e78;
+      color: white;
+    }
+
+    .no {
+      background: #e0e0e0;
+      color: #555;
+    }
+
+    /* Second state */
+    .love-state h1 {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+
+    .love-state img {
+      width: 100%;
+      max-width: 280px;
+      border-radius: 15px;
+      margin: 20px 0;
+    }
+
+    .love-text {
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    audio {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="box">
+    <h1>Will you be my Valentine? ❤️</h1>
+
+    <div class="buttons">
+      <button class="yes" onclick="sayYes()">Yes</button>
+      <button class="no" onclick="sayNo()">No</button>
+    </div>
+  </div>
+
+  <audio id="music" src="song.mp3"></audio>
+
+  <script>
+    function sayYes() {
+      const box = document.getElementById("box");
+      const music = document.getElementById("music");
+
+      box.innerHTML = `
+        <h1>I'm so glad you said yes ❤️</h1>
+        <img src="love.gif" alt="Love">
+        <div class="love-text">
+          Every moment with you feels special.<br>
+          Thank you for making my world brighter.<br>
+          Happy Valentine’s Day 💖
+        </div>
+      `;
+
+      box.classList.add("love-state");
+      music.play();
+    }
+
+    function sayNo() {
+      alert("That button was just for decoration 🙂");
+    }
+  </script>
+
+</body>
+</html>
